@@ -1,0 +1,85 @@
+﻿@model ToBeDeleted.Models.RegisterModel
+@{
+    Layout = "_Layout";
+}
+<style>
+    .login-bg {
+        background: url('/images/login-bg.jpg') center/cover no-repeat;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-card {
+        width: 720px;
+        max-width: 92%;
+        background: rgba(255,255,255,0.96);
+        border-radius: 28px;
+        padding: 48px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+        .login-card h2 {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+    .form-field {
+        margin-top: 18px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid #bdbdbd;
+        background: #f5f5f5;
+    }
+
+    .signin-btn {
+        display: block;
+        width: 220px;
+        margin: 22px auto 0;
+        background: #1f1f1f;
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 8px;
+        border: none;
+    }
+
+    .forgot {
+        color: #5b21b6;
+        display: block;
+        margin-top: 8px;
+        text-align: left;
+    }
+</style>
+
+<div class="login-bg">
+    <div class="login-card">
+        <h2>Register New User</h2>
+        <p style="text-align:center;color:#888;margin-bottom:18px">Admin-only access to create new accounts</p>
+
+        @using (Html.BeginForm("RegisterView", "Home", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <label for="EmailAddress">Email address</label>
+            <div class="form-field">
+                <input asp-for="EmailAddress" class="form-control" id="EmailAddress" placeholder="example@email.com" />
+                @Html.ValidationMessageFor(m => m.EmailAddress, "", new { @class = "text-danger" })
+            </div>
+
+            <label for="Password" style="margin-top:12px">Password</label>
+            <div class="form-field">
+                <input asp-for="Password" type="password" class="form-control" id="Password" placeholder="Create a secure password" />
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+
+            <button type="submit" class="signin-btn">Register User</button>
+        }
+        <p style="text-align:center;color:#bbb;margin-top:14px">Only admins can register new users</p>
+    </div>
+</div>
